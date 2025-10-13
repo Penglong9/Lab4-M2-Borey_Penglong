@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">កម្មវិធីគ្រប់គ្រងចំណាយ</string>
+    <string name="expense_tracker">កម្មវិធីគ្រប់គ្រងចំណាយ</string>
+    <string-array name="category_array">
+        <item>អាហារ</item>
+        <item>កម្សាន្ត</item>
+        <item>ការធ្វើដំណើរ</item>
+        <item>ការទិញឥវ៉ាន់</item>
+        <item>ផ្សេងៗ</item>
+    </string-array>
+</resources>

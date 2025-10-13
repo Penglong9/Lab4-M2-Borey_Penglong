@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">My Map Project</string>
+    <string name="expense_tracker">Expense Tracker</string>
+    <string-array name="category_array">
+        <item>Food</item>
+        <item>Entertainment</item>
+        <item>Travel</item>
+        <item>Shopping</item>
+        <item>Other</item>
+    </string-array>
+</resources>
