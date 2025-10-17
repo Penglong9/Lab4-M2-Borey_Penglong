@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">My Map Project</string>
-    <string name="expense_tracker">Expense Tracker</string>
+    <string name="expense_tracker">Manage Your Expense, [Penglong] </string>
     <string-array name="category_array">
         <item>Food</item>
         <item>Entertainment</item>
@@ -8,4 +8,11 @@
         <item>Shopping</item>
         <item>Other</item>
     </string-array>
+
+
+        <string name="hint_enter_amount">Enter amount</string>
+        <string name="hint_remark">Remark</string>
+        <string name="hint_select_date">Select Date</string>
+        <string name="button_add_expense">Add Expense</string>
+
 </resources>

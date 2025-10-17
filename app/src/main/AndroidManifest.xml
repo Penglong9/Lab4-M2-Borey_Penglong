@@ -11,15 +11,26 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyMapproject">
+
+        <!-- AddExpense and ExpenseDetail registered here -->
+        <activity
+            android:name=".AddExpenseActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".ExpenseDetailActivity"
+            android:exported="true" />
+
+        <!-- main / launcher activity -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
     </application>
 
 </manifest>
