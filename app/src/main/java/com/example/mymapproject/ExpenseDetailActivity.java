@@ -1,11 +1,11 @@
 package com.example.mymapproject;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
-
 import androidx.appcompat.app.AppCompatActivity;
+import com.example.mymapproject.data.ExpenseData;
+import com.example.mymapproject.models.Expense;
 
 public class ExpenseDetailActivity extends AppCompatActivity {
     private TextView tvAmount, tvCurrency, tvCategory, tvRemark, tvDate;
@@ -25,25 +25,27 @@ public class ExpenseDetailActivity extends AppCompatActivity {
         btnAddNew = findViewById(R.id.btnAddNew);
         btnBackHome = findViewById(R.id.btnBackHome);
 
-        Intent intent = getIntent();
-        String amount = intent.getStringExtra(MainActivity.EXTRA_AMOUNT);
-        String currency = intent.getStringExtra(MainActivity.EXTRA_CURRENCY);
-        String category = intent.getStringExtra(MainActivity.EXTRA_CATEGORY);
-        String remark = intent.getStringExtra(MainActivity.EXTRA_REMARK);
-        String date = intent.getStringExtra(MainActivity.EXTRA_DATE);
+        String id = getIntent().getStringExtra("expense_id");
+        Expense e = null;
+        if (id != null) {
+            e = ExpenseData.findById(id);
+        }
 
-        tvAmount.setText("Amount: " + (amount == null ? "" : amount));
-        tvCurrency.setText("Currency: " + (currency == null ? "" : currency));
-        tvCategory.setText("Category: " + (category == null ? "" : category));
-        tvRemark.setText("Remark: " + (remark == null ? "" : remark));
-        tvDate.setText("Created Date: " + (date == null ? "" : date));
+        if (e != null) {
+            tvAmount.setText("Amount: " + e.getAmount());
+            tvCurrency.setText("Currency: " + e.getCurrency());
+            tvCategory.setText("Category: " + e.getCategory());
+            tvRemark.setText("Remark: " + e.getRemark());
+            tvDate.setText("Created Date: " + e.getDate());
+        } else {
+            tvAmount.setText("Expense not found");
+        }
 
-        btnBackHome.setOnClickListener(v -> finish()); // simple back
+        btnBackHome.setOnClickListener(v -> finish());
 
         btnAddNew.setOnClickListener(v -> {
-            Intent i = new Intent(ExpenseDetailActivity.this, AddExpenseActivity.class);
-            startActivity(i);
-            finish(); // close detail to follow the lab flow
+            // open AddExpenseActivity if you still want activity form, or open fragment instead
+            finish();
         });
     }
 }
